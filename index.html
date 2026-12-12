@@ -2,32 +2,209 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Hace que la web se adapte al ancho del móvil -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luís el Espalda</title>
+  <title>Óscar · Aprendiendo a crear webs con IA</title>
+  <meta name="description" content="Tarjeta de presentación de Óscar: aprendiendo a crear webs con IA.">
   <style>
+    /* ===== Colores (cámbialos aquí y se actualiza toda la web) ===== */
+    :root {
+      --fondo: #1f2124;
+      --tarjeta: #2a2d31;
+      --texto: #f4f1ea;
+      --texto-suave: rgba(244, 241, 234, 0.72);
+      --dorado: #d9a441;
+      --dorado-claro: #e8b955;
+      --borde: rgba(244, 241, 234, 0.08);
+    }
+
+    /* ===== Base ===== */
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #1f2124;
-      color: #f4f1ea;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .acento { color: var(--dorado); }
+
+    /* ===== Tarjeta principal ===== */
+    .tarjeta {
+      width: 100%;
+      max-width: 640px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    /* Cada bloque (presentación, aprendizaje, contacto) */
+    .bloque {
+      padding: 40px 48px;
+    }
+    .bloque + .bloque {
+      border-top: 1px solid var(--borde);
+    }
+
+    /* ===== 1. Presentación ===== */
+    .presentacion { text-align: center; }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 2px solid var(--dorado);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--dorado);
+      background: rgba(217, 164, 65, 0.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem); /* se hace más pequeño en móvil */
+      line-height: 1.15;
+    }
+
+    .subtitulo {
+      margin: 8px 0 20px;
+      font-size: 1.1rem;
+      color: var(--dorado);
+      font-weight: 500;
+    }
+
+    .presentacion p:last-child {
+      margin: 0 auto;
+      max-width: 46ch;
+      color: var(--texto-suave);
+    }
+
+    /* ===== Títulos de sección ===== */
+    h2 {
+      margin: 0 0 20px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--dorado);
+    }
+
+    /* ===== 2. Lo que estoy aprendiendo (chips) ===== */
+    .chips {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+      gap: 12px;
+    }
+
+    .chips li {
+      padding: 14px 16px;
+      border: 1px solid rgba(217, 164, 65, 0.25);
+      border-radius: 12px;
+      background: rgba(217, 164, 65, 0.05);
+    }
+
+    .chips strong {
+      display: block;
+      color: var(--texto);
+    }
+
+    .chips span {
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+    }
+
+    /* ===== 3. Contacto ===== */
+    .contacto { text-align: center; }
+    .contacto p {
+      margin: 0 0 24px;
+      color: var(--texto-suave);
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: var(--dorado);
+      color: #1f2124;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .boton:hover {
+      background: var(--dorado-claro);
+      transform: translateY(-2px);
+    }
+    .boton:focus-visible {
+      outline: 3px solid var(--texto);
+      outline-offset: 3px;
+    }
+
+    /* ===== Pie de página ===== */
+    footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
       text-align: center;
     }
-    h1 { font-size: 3rem; margin: 0; }
-    p { font-size: 1.2rem; opacity: 0.8; }
-    .acento { color: #d9a441; }
+
+    /* ===== Móvil (pantallas de hasta 600px) ===== */
+    @media (max-width: 600px) {
+      body { padding: 24px 14px; }
+      .bloque { padding: 32px 22px; }
+      .chips { grid-template-columns: 1fr; } /* 1 columna */
+      .boton { display: block; }             /* botón a todo el ancho */
+    }
   </style>
 </head>
 <body>
-  <div>
-    <h1>Hola, soy <span class="acento">Óscar</span></h1>
-    <p>Aprendiendo a construir en internet con IA.</p>
-    <p>Mi primera web, publicada con GitHub Pages 🚀</p>
-    <p> Luis es un Señor</p>
-  </div>
+  <main class="tarjeta">
+
+    <!-- 1. PRESENTACIÓN -->
+    <header class="bloque presentacion">
+      <div class="avatar" aria-hidden="true">Ó</div>
+      <h1>Hola, soy <span class="acento">Óscar</span></h1>
+      <p class="subtitulo">Aprendiendo a crear webs con IA</p>
+      <p>Estoy dando mis primeros pasos en el desarrollo web con la ayuda de la inteligencia artificial. Esta es mi primera web, publicada con GitHub Pages.</p>
+    </header>
+
+    <!-- 2. LO QUE ESTOY APRENDIENDO -->
+    <section class="bloque">
+      <h2>Lo que estoy aprendiendo</h2>
+      <ul class="chips">
+        <li><strong>Git</strong><span>Guardar versiones de mi trabajo</span></li>
+        <li><strong>GitHub</strong><span>Compartir y publicar mis proyectos</span></li>
+        <li><strong>HTML</strong><span>La estructura y el contenido de una web</span></li>
+        <li><strong>CSS</strong><span>El diseño: colores, espacios y formas</span></li>
+        <li><strong>Claude Code</strong><span>Construir con ayuda de la IA</span></li>
+      </ul>
+    </section>
+
+    <!-- 3. CONTACTO -->
+    <section class="bloque contacto">
+      <h2>Hablemos</h2>
+      <p>¿Tienes una idea, un consejo o quieres saludar? Escríbeme.</p>
+      <!-- CAMBIA AQUÍ tu email: sustituye tu-email@ejemplo.com por el tuyo -->
+      <a class="boton" href="mailto:tu-email@ejemplo.com">Escríbeme</a>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Óscar · Hecho con HTML, CSS y Claude Code</footer>
 </body>
 </html>
-
